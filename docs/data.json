@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-11-29T15:35:47Z",
+  "updated_at": "2026-11-30T19:15:48Z",
   "vetoes": [],
   "threats": [],
   "news": [
@@ -34,7 +34,7 @@
     "senate": "ok",
     "truth": "ok",
     "news": "ok",
-    "congress.gov api": "ok",
+    "congress.gov api": "failed: HTTPSConnectionPool(host='api.congress.gov', port=443): Read timed out. (read timeout=30)",
     "congress.gov enrichment": "ok (0 filled in)"
   }
 }
