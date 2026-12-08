@@ -1,11 +1,11 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-07T19:37:44Z",
+  "updated_at": "2026-12-08T18:30:40Z",
   "vetoes": [],
   "threats": [],
   "news": [
     {
-      "date": "2026-11-28",
+      "date": "2026-11-27",
       "title": "Trump’s veto threat could get ‘reasonable Democrats’ to back down: Former Wisconsin governor",
       "outlet": "Fox News",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9QSi1ZS05uVjNycm1qXzN5NUJ6VXZVTUU0RGhKdVVQMEtPcDczbjRNalc2NlhaV1M5MDVIYzN3Zm5RNXdYSV93Ulk1Q3MyejBQaWFBZVRR?oc=5"
@@ -34,7 +34,7 @@
     "senate": "ok",
     "truth": "ok",
     "news": "ok",
-    "congress.gov api": "ok",
+    "congress.gov api": "failed: HTTPSConnectionPool(host='api.congress.gov', port=443): Read timed out. (read timeout=30)",
     "congress.gov enrichment": "ok (0 filled in)"
   }
 }
