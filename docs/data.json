@@ -1,12 +1,12 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-18T16:10:37Z",
+  "updated_at": "2026-12-18T22:11:29Z",
   "vetoes": [
     {
       "date": "2026-12-16",
       "bill": "H.R.185",
       "subject": "Epstein Files Transparency Act II",
-      "status": "Message on Senate action sent to the House.",
+      "status": "Became Public Law No: 119-164.",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/185"
     }
   ],
@@ -46,7 +46,9 @@
   ],
   "review": [],
   "checks": {
-    "senate": "ok",
+    "senate": "failed: 403 Client Error: Forbidden for url: https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm",
+    "ballotpedia (backup)": "failed: Ballotpedia layout changed: no dated veto entries found (got 'no title', 0 bytes)",
+    "whitehouse feed (backup)": "ok",
     "truth": "ok",
     "news": "ok",
     "congress.gov api": "ok",
