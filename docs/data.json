@@ -1,12 +1,12 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-18T12:49:23Z",
+  "updated_at": "2026-12-18T15:48:07Z",
   "vetoes": [
     {
       "date": "2026-12-16",
-      "bill": "H.R. 185",
+      "bill": "H.R.185",
       "subject": "Epstein Files Transparency Act II",
-      "status": "The Chair directed the Clerk to notify the Senate of the action of the House.",
+      "status": "Message on Senate action sent to the House.",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/185"
     }
   ],
@@ -42,19 +42,11 @@
       "title": "Blunt Rochester backs Democratic legislative push in face of Trump’s veto threat",
       "outlet": "The Hill",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdFMtVzJVNmRIa0w3REh0VjVNVWNuRjJyY09lM3NERmpQQzNvZ2FpRmhsN094dTZlRmlfQWljOEhFV1hiR05pQ3F4ZFZCZTBXUzRnaXlOX2hsOU90S0FqSEFWcjFaVEhpUnd0bHBaNFJpWHlXaTQzQmhzM2lGVFY1anRqcXJ0ZlpFSkJ5Y2tfVXBBajdtRUlSWGxLWdIBoAFBVV95cUxQRmZQLThVRHNHZmZjbmRFZ2k2Q1VSdGxTekhxdjY1QlAybUp0MENCUzJEYUVpbkZjSm1iSjdFS2FTMkdiMWxxZ09NSTFlbklXT082UVNRYnlBUFVNUVZoSy1adFVYd2xGMF94a2VhYWEzWHZrclVXVjlIVm56TU1ZU21wWmtKbzBtUWpLeHJMbExOU3RpdU1fVmJob0ZOaVpl?oc=5"
-    },
-    {
-      "date": "2026-11-10",
-      "title": "Blunt Rochester backs Democratic legislative push in face of Trump’s veto threat",
-      "outlet": "The Hill",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdFMtVzJVNmRIa0w3REh0VjVNVWNuRjJyY09lM3NERmpQQzNvZ2FpRmhsN094dTZlRmlfQWljOEhFV1hiR05pQ3F4ZFZCZTBXUzRnaXlOX2hsOU90S0FqSEFWcjFaVEhpUnd0bHBaNFJpWHlXaTQzQmhzM2lGVFY1anRqcXJ0ZlpFSkJ5Y2tfVXBBajdtRUlSWGxLWQ?oc=5"
     }
   ],
   "review": [],
   "checks": {
-    "senate": "failed: 403 Client Error: Forbidden for url: https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm",
-    "ballotpedia (backup)": "failed: Ballotpedia layout changed: no dated veto entries found (got 'no title', 0 bytes)",
-    "whitehouse feed (backup)": "ok",
+    "senate": "ok",
     "truth": "ok",
     "news": "ok",
     "congress.gov api": "ok",
