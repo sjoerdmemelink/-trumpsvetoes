@@ -126,9 +126,9 @@ def test_combine_vetoes():
     # partial source (feed) that no longer lists A: A must stay
     out = u.combine_vetoes([a], [b], complete=False, extra=[], hidden=set())
     assert [v["bill"] for v in out] == ["S.5", "S.6"], out
-    # complete source replaces the list
+    # a complete source no longer drops earlier finds
     out = u.combine_vetoes([a], [b], complete=True, extra=[], hidden=set())
-    assert [v["bill"] for v in out] == ["S.6"], out
+    assert [v["bill"] for v in out] == ["S.5", "S.6"], out
     # hidden urls disappear, manual additions appear
     out = u.combine_vetoes([a], [b], complete=False, extra=[], hidden={"https://x/a"})
     assert [v["bill"] for v in out] == ["S.6"], out
@@ -169,6 +169,23 @@ def test_redact_and_review():
     assert [x["url"] for x in r] == ["https://wh/a"], r
     print("redact + review ok")
 
+
+def test_override_detection():
+    import json as _j
+    bills = {"bills": [{"congress": 119, "type": "HR", "number": "185", "title": "Epstein Files Transparency Act II",
+                        "latestAction": {"actionDate": "2026-12-17", "text": "Passed House over veto: 410 - 12."}}]}
+    actions = {"actions": [{"actionDate": "2026-12-17", "text": "Passed House over veto: 410 - 12."},
+                           {"actionDate": "2026-12-16", "text": "Vetoed by President."}]}
+    orig = u.http_get
+    u.http_get = lambda url, headers=None: _j.dumps(actions if "/actions" in url else bills)
+    try:
+        v = u.fetch_congress_vetoes("K")
+    finally:
+        u.http_get = orig
+    assert len(v) == 1 and v[0]["date"] == "2026-12-16" and v[0]["bill"] == "H.R.185", v
+    assert v[0]["status"].startswith("Passed House over veto"), v
+    print("override detection ok")
+
 if __name__ == "__main__":
-    test_senate(); test_ballotpedia(); test_ballotpedia_tolerant(); test_whitehouse(); test_combine_vetoes(); test_congress_api_parse(); test_dedupe_prefers_status(); test_redact_and_review(); test_truth(); test_news(); test_threat_regex(); test_layout_change_detected()
+    test_senate(); test_ballotpedia(); test_ballotpedia_tolerant(); test_whitehouse(); test_combine_vetoes(); test_congress_api_parse(); test_dedupe_prefers_status(); test_override_detection(); test_redact_and_review(); test_truth(); test_news(); test_threat_regex(); test_layout_change_detected()
     print("ALL OK")
