@@ -1,9 +1,30 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-17T13:09:16Z",
-  "vetoes": [],
-  "threats": [],
+  "updated_at": "2026-12-18T12:49:23Z",
+  "vetoes": [
+    {
+      "date": "2026-12-16",
+      "bill": "H.R. 185",
+      "subject": "Epstein Files Transparency Act II",
+      "status": "The Chair directed the Clerk to notify the Senate of the action of the House.",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+    }
+  ],
+  "threats": [
+    {
+      "date": "2026-12-17",
+      "source": "truth",
+      "text": "For 4 years, the Biden Administration did NOTHING on Epstein, primarily because his friends were all Democrats. On the other hand, for the Last 2 years, the DOJ was consumed with Epstein, releasing millions of pages of documents, all on display, and easy to view. The DOJ will ag…",
+      "url": "https://www.trumpstruth.org/statuses/43976"
+    }
+  ],
   "news": [
+    {
+      "date": "2026-12-17",
+      "title": "Trump vows to repeatedly veto Epstein files bill even though US Constitution says he can't",
+      "outlet": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYmE2VHdEWHB3b3laZXRMM1BHR25CY0hydmlxODdseWRMd2k2UWc0T2JvNHIxV2p1TllQN2tLNmthLXdYcGxkaHkwa3pEQUFNRi15M2s2d1B6cXgzOEF6Y1ZyY0o2cWE2S0NZaklKTEtvbUtHZ3ZxSkFncFExWHJvRDY3UDV6RGpJT3ZkVjBQYXhNRHphcnlrRTRsRDhMdzQzSDAxQjR2UVZ4UWpYWGE0WFRhd3hocnhSanV3Sg?oc=5"
+    },
     {
       "date": "2026-11-27",
       "title": "Trump’s veto threat could get ‘reasonable Democrats’ to back down: Former Wisconsin governor",
@@ -31,10 +52,12 @@
   ],
   "review": [],
   "checks": {
-    "senate": "ok",
+    "senate": "failed: 403 Client Error: Forbidden for url: https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm",
+    "ballotpedia (backup)": "failed: Ballotpedia layout changed: no dated veto entries found (got 'no title', 0 bytes)",
+    "whitehouse feed (backup)": "ok",
     "truth": "ok",
-    "news": "failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Trump+veto+threat+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "news": "ok",
     "congress.gov api": "ok",
-    "congress.gov enrichment": "ok (0 filled in)"
+    "congress.gov enrichment": "ok (1 filled in)"
   }
 }
