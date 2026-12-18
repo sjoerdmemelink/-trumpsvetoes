@@ -2,5 +2,13 @@
   "_help": "Handmatige correcties. hide_urls: bronlinks die je van de site wilt halen (bijv. een fout-positief). add_threats / add_vetoes: items die je zelf wilt toevoegen, in hetzelfde formaat als in docs/data.json.",
   "hide_urls": [],
   "add_threats": [],
-  "add_vetoes": []
+  "add_vetoes": [
+    {
+      "date": "2026-12-16",
+      "bill": "H.R.185",
+      "subject": "Epstein Files Transparency Act II",
+      "status": "",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+    }
+  ]
 }

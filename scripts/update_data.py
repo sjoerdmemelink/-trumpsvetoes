@@ -266,6 +266,7 @@ TYPE_SLUG = {"HR": "house-bill", "S": "senate-bill", "HJRES": "house-joint-resol
              "SCONRES": "senate-concurrent-resolution"}
 LABEL_TO_TYPE = {v.replace(".", "").upper(): k for k, v in TYPE_LABEL.items()}  # "HR"->"HR", "HJRES"->"HJRES"
 VETO_ACTION_RE = re.compile(r"^\s*(?:vetoed by president|pocket vetoed)", re.I)
+VETO_RELATED_RE = re.compile(r"veto", re.I)
 GENERIC_SUBJECT = "Veto announced by the White House"
 
 
@@ -319,6 +320,16 @@ def parse_congress_bills(data: dict) -> list[dict]:
     return out
 
 
+def veto_date_from_actions(congress: int, t: str, number: str, key: str) -> str | None:
+    """Look through a bill's actions for the 'Vetoed by President' / 'Pocket Vetoed' date."""
+    url = f"{CONGRESS_API}/bill/{congress}/{t.lower()}/{number}/actions?format=json&limit=250&api_key={key}"
+    data = json.loads(http_get(url))
+    for a in data.get("actions", []):
+        if VETO_ACTION_RE.match(a.get("text", "")):
+            return a.get("actionDate")
+    return None
+
+
 def fetch_congress_vetoes(key: str) -> list[dict]:
     out: list[dict] = []
     offset = 0
@@ -327,6 +338,25 @@ def fetch_congress_vetoes(key: str) -> list[dict]:
                f"&fromDateTime={START_DATE.isoformat()}T00:00:00Z&api_key={key}")
         data = json.loads(http_get(url))
         out += parse_congress_bills(data)
+        # Bills whose latest step is an override vote or a veto message: find the real veto date.
+        for b in data.get("bills", []):
+            la = (b.get("latestAction") or {}).get("text", "")
+            t = str(b.get("type", "")).upper()
+            if t not in TYPE_LABEL or VETO_ACTION_RE.match(la) or not VETO_RELATED_RE.search(la):
+                continue
+            try:
+                vdate = veto_date_from_actions(int(b["congress"]), t, str(b["number"]), key)
+            except Exception as e:  # noqa: BLE001
+                log("WARNING congress.gov actions: " + redact(str(e), key))
+                continue
+            if vdate and vdate >= START_DATE.isoformat():
+                out.append({
+                    "date": vdate,
+                    "bill": f"{TYPE_LABEL[t]}{b['number']}",
+                    "subject": clean(b.get("title", "")),
+                    "status": clean(la),
+                    "url": congress_bill_url(int(b["congress"]), t, str(b["number"])),
+                })
         if len(data.get("bills", [])) < 250:
             break
         offset += 250
@@ -337,7 +367,8 @@ def enrich_from_congress(vetoes: list[dict], key: str) -> tuple[int, int]:
     """Fill in title and latest action for vetoes that only have a generic description."""
     done = failed = 0
     for v in vetoes:
-        if v.get("status") and v.get("subject") and v["subject"] != GENERIC_SUBJECT:
+        # Congress.gov entries are refreshed every run, so an override vote shows up on the site.
+        if "congress.gov" not in v.get("url", "") and v.get("status") and v.get("subject") != GENERIC_SUBJECT:
             continue
         parts = split_bill_label(v["bill"])
         if not parts:
@@ -509,8 +540,10 @@ def combine_vetoes(old: list[dict], new: list[dict], complete: bool, extra: list
     """A complete source (Senate list, Ballotpedia) replaces what we had.
     A partial source (a recent-items feed) only adds, so a veto never drops off the site
     just because it scrolled out of the feed."""
-    base = [] if complete else old
-    merged = merge_by_url(base, new + extra, 500, hidden)
+    # Always keep what we found before: the Senate list can lag a few days behind,
+    # and an overridden veto no longer shows "Vetoed by President" as latest action.
+    # A wrong entry is removed by hand via hide_urls in scripts/manual.json.
+    merged = merge_by_url(old, new + extra, 500, hidden)
     best: dict[str, dict] = {}
     for v in merged:
         k = bill_key(v)
@@ -571,6 +604,12 @@ def run(dry_run: bool) -> int:
     news = old.get("news", [])
     try:
         news = merge_by_url(news, parse_news(http_get(NEWS_URL)), MAX_NEWS, hidden)
+        seen_titles, unique = set(), []
+        for n in news:
+            k = norm_title(n.get("title", ""))
+            if k not in seen_titles:
+                seen_titles.add(k); unique.append(n)
+        news = unique
         checks["news"] = "ok"
     except Exception as e:  # noqa: BLE001
         checks["news"] = f"failed: {e}"
