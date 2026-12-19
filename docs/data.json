@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-18T22:11:29Z",
+  "updated_at": "2026-12-19T12:12:32Z",
   "vetoes": [
     {
       "date": "2026-12-16",
@@ -46,9 +46,7 @@
   ],
   "review": [],
   "checks": {
-    "senate": "failed: 403 Client Error: Forbidden for url: https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm",
-    "ballotpedia (backup)": "failed: Ballotpedia layout changed: no dated veto entries found (got 'no title', 0 bytes)",
-    "whitehouse feed (backup)": "ok",
+    "senate": "ok",
     "truth": "ok",
     "news": "ok",
     "congress.gov api": "ok",
