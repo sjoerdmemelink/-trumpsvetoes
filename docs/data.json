@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-26T13:05:58Z",
+  "updated_at": "2026-12-26T22:01:11Z",
   "vetoes": [
     {
       "date": "2026-12-16",
@@ -48,8 +48,8 @@
   "checks": {
     "senate": "ok",
     "truth": "ok",
-    "news": "failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Trump+veto+threat+when:14d&hl=en-US&gl=US&ceid=US:en",
-    "congress.gov api": "ok",
+    "news": "ok",
+    "congress.gov api": "failed: HTTPSConnectionPool(host='api.congress.gov', port=443): Read timed out. (read timeout=30)",
     "congress.gov enrichment": "ok (1 filled in)"
   }
 }
