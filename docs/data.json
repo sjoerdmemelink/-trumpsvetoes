@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-30T23:47:28Z",
+  "updated_at": "2026-12-31T14:36:03Z",
   "vetoes": [
     {
       "date": "2026-12-16",
@@ -8,6 +8,27 @@
       "subject": "Epstein Files Transparency Act II",
       "status": "Became Public Law No: 119-164.",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+    },
+    {
+      "date": "2026-12-30",
+      "bill": "H.R.5682",
+      "subject": "To take certain land in the State of California into trust for the benefit of the Pechanga Band of Indians, and for other purposes.",
+      "status": "Vetoed by President.",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682"
+    },
+    {
+      "date": "2026-12-30",
+      "bill": "S.296",
+      "subject": "Finish the Arkansas Valley Conduit Act",
+      "status": "Vetoed by President.",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/296"
+    },
+    {
+      "date": "2026-12-30",
+      "bill": "S.5848",
+      "subject": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+      "status": "Vetoed by President.",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5848"
     }
   ],
   "threats": [
@@ -50,6 +71,6 @@
     "truth": "ok",
     "news": "ok",
     "congress.gov api": "ok",
-    "congress.gov enrichment": "ok (1 filled in)"
+    "congress.gov enrichment": "ok (4 filled in)"
   }
 }
