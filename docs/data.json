@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-04",
-  "updated_at": "2026-12-31T14:36:03Z",
+  "updated_at": "2026-12-31T23:44:59Z",
   "vetoes": [
     {
       "date": "2026-12-16",
@@ -40,6 +40,12 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-24",
+      "title": "Trump Retreats on China Chip Bill Veto Threat",
+      "outlet": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX3dJdXdqQXZYNnkyQ2w0cmVhYkEtRHN5OXpIY2NRdnZiSDFLV2x0NnJIdkwxeDVNY055YTFwRGFIR2NqZTViWHhnVnJvWmNLTlFvMEoycDNFc1BWVDM1eUI5cnNLaVJFQzhvcmlmWVFDbGI4eDJlRE10d2Fscl9nRHFPLThoV3dyWF91dG5JckRNZFFBdTRnUlgzM2V4ZkxrWEZfSG1XYWhGZTZYczJFbm9WSQ?oc=5"
+    },
     {
       "date": "2026-12-17",
       "title": "Trump vows to repeatedly veto Epstein files bill even though US Constitution says he can't",
